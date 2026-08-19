@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Store Developer - build dashboard</title>
+<style>
+  :root {
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --dim:#8b949e;
+    --now:#d29922; --next:#388bfd; --later:#8b949e; --done:#3fb950;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  header { padding:40px 32px 24px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:26px; letter-spacing:-.02em; }
+  .sub { color:var(--dim); margin:0; }
+  .stats { display:flex; gap:32px; flex-wrap:wrap; margin-top:24px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:14px 20px; min-width:132px; }
+  .stat .n { font-size:26px; font-weight:600; }
+  .stat .l { color:var(--dim); font-size:12px; text-transform:uppercase;
+    letter-spacing:.06em; }
+  .bar { height:7px; background:var(--panel); border-radius:4px; overflow:hidden;
+    margin-top:20px; border:1px solid var(--line); }
+  .bar i { display:block; height:100%; background:var(--done); width:91%; }
+  main { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:18px; padding:28px 32px; }
+  .col { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:18px; }
+  .col h2 { margin:0 0 2px; font-size:15px; text-transform:uppercase;
+    letter-spacing:.07em; }
+  .now h2 { color:var(--now); } .next h2 { color:var(--next); }
+  .later h2 { color:var(--later); } .done h2 { color:var(--done); }
+  .count { background:rgba(255,255,255,.08); border-radius:10px; padding:1px 8px;
+    font-size:12px; margin-left:4px; }
+  .blurb { color:var(--dim); font-size:12.5px; margin:0 0 14px; }
+  ul { list-style:none; margin:0; padding:0; }
+  .item { padding:12px 0; border-top:1px solid var(--line); }
+  .item-head { display:flex; gap:8px; align-items:baseline; }
+  .id { color:var(--dim); font:12px ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .title { font-weight:600; }
+  .summary { color:var(--dim); font-size:13px; margin:5px 0 0; }
+  .empty { color:var(--dim); font-size:13px; padding:10px 0; }
+  section.wide { margin:0 32px 40px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; padding:18px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td { padding:7px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  .sha { font:12px ui-monospace,Consolas,monospace; color:var(--next); width:74px; }
+  .date { color:var(--dim); width:96px; white-space:nowrap; }
+  footer { padding:0 32px 48px; color:var(--dim); font-size:12.5px; }
+  a { color:var(--next); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Microsoft Store Developer</h1>
+  <p class="sub">A strictly read-only daily operating console for Microsoft Store publishers.
+     V1 Windows (WinUI 3) &middot; V2 iOS planned.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">43/47</div><div class="l">Items done</div></div>
+    <div class="stat"><div class="n">1002</div><div class="l">Tests green at last commit</div></div>
+    <div class="stat"><div class="n">Read-only</div><div class="l">Partner Center</div></div>
+    <div class="stat"><div class="n">Offline</div><div class="l">Dataset for dev</div></div>
+  </div>
+  <div class="bar"><i></i></div>
+</header>
+
+<main>
+  <section class="col now">
+    <h2>Now <span class="count">0</span></h2>
+    <p class="blurb">Being built right now.</p>
+    <ul>
+      <li class="empty">Nothing here.</li>
+    </ul>
+  </section>
+  <section class="col next">
+    <h2>Next <span class="count">1</span></h2>
+    <p class="blurb">Committed, in dependency order.</p>
+    <ul>
+      <li class="item">
+        <div class="item-head"><span class="id">B-54</span>
+        <span class="title">Source-generated JSON so the release can be trimmed again</span></div>
+        <p class="summary">Status: Next B-53 turned PublishTrimmed off because reflection-based JsonSerializer fails silently under trimming, and the three things it would have broken are the three worst things to break: the stored Partner Center credential, every persisted setting, and the offline dataset. Off is the honest setting, but it cost...</p>
+      </li>
+    </ul>
+  </section>
+  <section class="col later">
+    <h2>Later <span class="count">3</span></h2>
+    <p class="blurb">Real work, deliberately not started.</p>
+    <ul>
+      <li class="item">
+        <div class="item-head"><span class="id">B-55</span>
+        <span class="title">Installing the release should not need a trusted-certificate ritual</span></div>
+        <p class="summary">Status: Later The v1.0.0 .msix is signed with a self-signed certificate, so Windows refuses it until that certificate is added to the machine&#x27;s trusted store by an administrator. That is a reasonable ask for the maintainer and an unreasonable one for anyone else. Options, roughly in increasing order of cost: publish th...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-30</span>
+        <span class="title">Local history accumulation (scoped: daily aggregates only)</span></div>
+        <p class="summary">The Store&#x27;s retention window is short, so year-over-year and seasonality are unanswerable for a young app. The app accumulates its own history over time and answers them later. Still strictly read-only toward Partner Center — this only ever keeps what was already fetched. Decided ([issue #6](https://github.com/keyrabbi...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-32</span>
+        <span class="title">V2: iOS client</span></div>
+        <p class="summary">Not started, by direction. All analysis is in StoreDev.Core and all view models in StoreDev.Presentation, neither referencing WinUI. Keep it that way. ---</p>
+      </li>
+    </ul>
+  </section>
+  <section class="col done">
+    <h2>Done <span class="count">43</span></h2>
+    <p class="blurb">Shipped and verified on screen.</p>
+    <ul>
+      <li class="item">
+        <div class="item-head"><span class="id">B-53</span>
+        <span class="title">v1.0.0 is packaged as an installable, signed MSIX</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;create a release of the app.&quot; What shipped. MicrosoftStoreDeveloper-1.0.0-x64.msix, 104 MB, x64, signed with a self-signed certificate whose subject matches the manifest (CN=AppPublisher), carrying the Windows App SDK so it installs on a machine with no runtime and no .NET. Attached to the...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-52</span>
+        <span class="title">Every string works for someone else&#x27;s app</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;make sure that if user login with different app credentials, everything continues to work and all text and suggestions support different scenarios for other apps.&quot; The whole app has been built and read against one account and one app. That is a correctness risk hiding as a copy problem: an...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-51</span>
+        <span class="title">An icon the taskbar can actually render</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;create a nice icon for the app and add it so it shows great in the taskbar.&quot; The app was still shipping the nine WinUI template placeholders, and the manifest still said StoreDev.App / AppPublisher. Both are now fixed, but the interesting part is why nine files were never going to be enoug...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-50</span>
+        <span class="title">Audit pass: prove every number, or find out why it cannot be proved</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;run more tests to make sure all data is coming live, nothing hard coded, after a refresh data match the latest data, we are not cropping out important or relevant data, grouping and filtering is done correctly. In other words, can we trust everything in the app to be real.&quot; Answering that ...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-49</span>
+        <span class="title">Reviewer pass: read every page as a user and fix what it actually says</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;act as a reviewer, do a full deep pass at the app to identify bugs in the user experience, in the data, in the meaning, in performance. Fix all bugs.&quot; Ten defects, found by reading each page on the live screen rather than by re-reading the code. The most serious was a wrong direction, not ...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-47</span>
+        <span class="title">Explain why a just-published build is missing, and stop blaming refresh</span></div>
+        <p class="summary">Status: Done Asked directly: &quot;why in acquisition can I only see build .59 when the latest build I submitted a few days ago is .61? Refreshing the data doesn&#x27;t seem to help.&quot; The app was right and looked broken. Every version list in this product is derived from usagedaily grouped by date,packageVersion, so a build exis...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-46</span>
+        <span class="title">Refresh every source from Home, with a completion rate and a time estimate</span></div>
+        <p class="summary">Status: Done Requested 2026-08-17. Home should be able to refresh all data sources, and while it does, show how far along it is — a completion percentage and an estimate of the time left — as precisely as the app can honestly claim. What makes this non-trivial here is that the honest version of &quot;% complete&quot; is not obvi...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-48</span>
+        <span class="title">Closing the welcome window killed the whole app</span></div>
+        <p class="summary">Status: Done Found while verifying B-45 on screen with a genuine user action: open Settings → Change data source, then click the welcome window&#x27;s X. The entire process disappeared — dashboard included — every time. WER recorded StoreDev.App.exe faulting in Microsoft.UI.Input.dll with 0xc0000602, a native fail-fast. A m...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-45</span>
+        <span class="title">The welcome flow discarded the Store IDs it was not shown</span></div>
+        <p class="summary">Status: Done Found by answering &quot;why doesn&#x27;t Choose your apps list the other apps in my account?&quot; The answer is that Partner Center has no endpoint that enumerates a publisher&#x27;s apps (learnings §9, D73) — the app can only verify Store IDs it is given. But checking how a publisher would add a second app turned up a defe...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-10</span>
+        <span class="title">Version-scoped health and adoption</span></div>
+        <p class="summary">Status: Done Latest-version vs all-versions health, version filter, per-version adoption trendlines and table, crash-free-device bounds, dated X axes. Shipped and verified on screen: latest 5.3.0 grades separately from the all-versions figure, and the two now reconcile (they did not — see D36). ---</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-11</span>
+        <span class="title">Global persistent filter layer</span></div>
+        <p class="summary">Status: Done App, version, market, Windows version, device type, time window. One filter state object owned by the shell, applied to every area, surviving navigation and restart. - Filters that change a number&#x27;s meaning must be legible on the number, not only in the bar. - Changing app must not silently discard the res...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-12</span>
+        <span class="title">Local settings store</span></div>
+        <p class="summary">Status: Done Persists filters, hidden charts, selected apps, and later experiment definitions. Read-only with respect to Partner Center; local state about the maintainer&#x27;s intent is in scope and is required by Brief 3. Plain JSON in the app&#x27;s local data folder, versioned, tolerant of being absent or corrupt.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-13</span>
+        <span class="title">Defect version lifecycle</span></div>
+        <p class="summary">Status: Done First-seen / last-seen / fixed-in per failure signature, with the exposure test: a defect absent from the new build is Fixed only once that build has accumulated enough sessions that we would very likely have seen it (rule of three, N ≥ 3/r); otherwise Not seen yet with the exposure still needed. Fixed def...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-14</span>
+        <span class="title">Per-version review attribution</span></div>
+        <p class="summary">Status: Done Rebuild sentiment per version from individual review rows, show it next to the headline rating, and explain why the two disagree — the aggregate is a slow blend across past builds and has no version dimension. A negative-review spike must name the versions the reviewers were running.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-15</span>
+        <span class="title">Experiments area</span></div>
+        <p class="summary">Status: Done Maintainer declares: name, what changed, date or range, scope (market / version / global), metrics that matter. App produces before/after within scope, an unaffected-market control where one exists, the noise floor from the existing anomaly baseline, the versions in market on each side with a confound warn...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-16</span>
+        <span class="title">Area re-layout</span></div>
+        <p class="summary">Status: Done Compose Acquisition, Engagement, Health, Customers, Experiments from existing engines plus B-13/B-14/B-15. Graph-rich by default. Retire Overview and Release watch as pages — their content redistributes into Health and Engagement.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-17</span>
+        <span class="title">Hide and restore any chart</span></div>
+        <p class="summary">Status: Done Per-element visibility, persisted (B-12), with hidden items easy to find and bring back. Not a settings screen buried three levels down. Restorable in two places: a &quot;Hidden on this page&quot; strip at the foot of the area the chart came from, and a named list in Settings.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-18</span>
+        <span class="title">Data coverage in local time, honestly</span></div>
+        <p class="summary">Status: Done Exact first and last day covered plus freshness lag, in the maintainer&#x27;s timezone, and an explicit disclosure that Partner Center buckets days in UTC. Converting silently would invent precision that does not exist. Shipped as a disclosure rather than a conversion. Every chart caption now ends &quot;days run mid...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-19</span>
+        <span class="title">Estimated weekly and monthly actives</span></div>
+        <p class="summary">Status: Done Brief 3 asks for weekly and monthly usage. Monthly is real — usagedaily returns monthlyActiveUsers (a trailing-30-day distinct count, already the denominator for crash reach). Weekly does not exist, and distinct-user counts cannot be added across days. Open question 2 recommended showing an estimate with t...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-01</span>
+        <span class="title">Choose which apps to show, during first run</span></div>
+        <p class="summary">Status: Done &quot;During FRE of the app, let me decide what apps from my Partner Center account I want to add to this view.&quot; Read-only selection stored locally (B-12). Must be revisitable after first run. Distinguish &quot;not chosen&quot; from &quot;no longer exists&quot;. Offline fixture needs more apps than anyone would want on screen, or ...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-02</span>
+        <span class="title">App name as a top-level filter</span></div>
+        <p class="summary">Status: Done &quot;App name is a top level filter above all the sections (release, health etc).&quot; Subsumed by B-11: app becomes the first control in the global filter bar.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-20</span>
+        <span class="title">Release watch right-edge overflow</span></div>
+        <p class="summary">Status: Done Confirmed real, and it was not the release-watch card. B-11 moved the filters above every section, so what overflowed was the shared header — visible on Health because that is where release watch lives, but present on every page. Reproduced at a 1,000px window: the content area is 764px, and the header&#x27;s t...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-21</span>
+        <span class="title">Dashboard republication</span></div>
+        <p class="summary">Status: Done Rebuild dashboard/ from this file and republish under /msstore-dev/. Generated by tools/build_dashboard.py, which reads the Status line of each item above — so shipping something means editing one word here, not moving a block of prose between sections.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-22</span>
+        <span class="title">Accessible names on icon-only controls</span></div>
+        <p class="summary">Status: Done Found on screen, not in review: the Experiments primary action rendered &quot;Track a change&quot; but exposed no automation name, because WinUI derives one only from string content and this button held an icon plus a text block. The tell was that UI automation could not target it by name either — the wall that bloc...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-23</span>
+        <span class="title">Release verdict without a release date</span></div>
+        <p class="summary">Status: Done The headline of the Health page was unreachable on every real account: it required a current version and a release date, and the analytics API exposes neither. Its suite was green because our own fixtures set both. Both are now derived from the version mix, with the basis disclosed on screen (censored &quot;at ...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-24</span>
+        <span class="title">Noise gate on release comparisons</span></div>
+        <p class="summary">Status: Done The verdict announced &quot;Crash rate improved 46%&quot; and &quot;Average rating rose 3.00 stars&quot; off one crash event against one, and five ratings against one — and improved.Count 0 was what promoted the whole release to Healthy. A difference must now clear 2x its own standard error (283% and 4.38 stars in those two c...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-25</span>
+        <span class="title">App version as an inclusive range in the global filter</span></div>
+        <p class="summary">Status: Done The old filter was free text, exclusive (&quot;newer than&quot;), and never reached the loader: it moved two cards on Health while every chart kept showing every build. It is now two pickers in the global filter bar, sourced from the builds that actually exist, inclusive at both ends, applied in WorkspaceLoader — Pa...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-26</span>
+        <span class="title">Monetization area</span></div>
+        <p class="summary">Status: Done Paid sales, add-ons, trial and paid counts, and who is buying (market, gender, device, OS, Store client), built from appacquisitions&#x27; price fields. Named gross customer spend throughout, never revenue: it is what the buyer paid before the Store&#x27;s cut, and no payout figure exists in the API. Four structural...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-27</span>
+        <span class="title">Withhold the day that is still being counted</span></div>
+        <p class="summary">Status: Done Reported as &quot;the last event seems like something went really bad&quot;. Partner Center returns the in-progress UTC day as a running total, which lands as the lowest point on every trend. Sources now declare SettledThroughUtc; the loader drops later days from every series centrally, and each chart names the with...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-28</span>
+        <span class="title">Explain each chart, its axes, and the terms it uses</span></div>
+        <p class="summary">Status: Done Covers four requests that belong together: tooltips explaining what a chart shows and what its axes mean; a visible labelled Y axis on every chart; a glossary of the terms the app uses (acquisition vs install first of all, then session, DAU/MAU, crash-free device vs session, gross spend vs revenue); and po...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-29</span>
+        <span class="title">Say when fresher data will exist, per source</span></div>
+        <p class="summary">Status: Done Endpoints settle at different cadences, so a single &quot;last updated&quot; is a lie for most of the screen. State per source when the next change is possible, in the maintainer&#x27;s timezone, so nobody refreshes for data that cannot have moved. Pairs with B-18 and B-27. Shipped as a per-feed coverage table on the Dat...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-33</span>
+        <span class="title">Full market names, sorted</span></div>
+        <p class="summary">Status: Done Markets rendered as ISO codes (GB, US, DE) in five places: the filter picker, breakdown bars, monetization buyer slices, review metadata and review-theme context. All now show the full country name, and the picker sorts alphabetically by the displayed name with Unknown last. Reported gender was the same de...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-39</span>
+        <span class="title">Merge duplicate add-on rows</span></div>
+        <p class="summary">Status: Done Found by reading the Monetization screen: one add-on (&quot;Send a tip&quot;) was listed twice, because inappacquisitions does not honour groupBy=inAppProductName and returns duplicate rows with no column distinguishing them. Rows sharing a name are now summed before display. Recorded as §26 of the API learnings — t...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-44</span>
+        <span class="title">Disconnect left a live dashboard open, and closing it reinstated the account</span></div>
+        <p class="summary">Status: Done Found by exercising Settings → Disconnect against the real account for the first time. Every visible step worked — the confirmation dialog appeared, credential.dat was deleted, Connection was written as NotChosen, the welcome flow opened — and the feature was still broken twice over, because the dashboard ...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-43</span>
+        <span class="title">The app declared an all-clear while it was still fetching</span></div>
+        <p class="summary">Status: Done Found while proving the live connection worked, and it did — a live first load simply takes about three minutes, fetching each feed serially. For all three of those minutes the app said the wrong thing: - Home showed a green tick and &quot;Nothing needs your attention&quot;, because it gated on Signals.Count == 0, w...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-42</span>
+        <span class="title">The app froze on every real network call (UI thread affinity)</span></div>
+        <p class="summary">Status: Done Found on screen while verifying B-41, and the most serious defect of the project so far: the welcome flow&#x27;s &quot;Check this credential&quot; button spun on &quot;Checking…&quot; indefinitely — no error, no crash, the button permanently disabled. Every view model awaited with ConfigureAwait(false), so continuations resumed on...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-41</span>
+        <span class="title">Connect your own Partner Center account (welcome flow)</span></div>
+        <p class="summary">Status: Done Until now the app could only read the captured dataset. Everything about a live connection existed in the model — ConnectionMode, ConnectedAppIds, StoreCredential, ICredentialStore — and nothing in Data, Presentation or App referenced any of it, so a publisher could install this and never reach their own n...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-40</span>
+        <span class="title">Make the live data source testable</span></div>
+        <p class="summary">Status: Done The premise was already half stale when it came up: PartnerCenterClient grew innerHandler / tokenHandler parameters when ConnectionVerifier was built, so the seam existed — nothing was driving it. The remaining work was the tests, and the sharper framing is what to test, not how. The paths that matter in P...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-34</span>
+        <span class="title">Cohort size the moment a filter is applied</span></div>
+        <p class="summary">Status: Done Changing any filter must immediately say how many devices are in the resulting cohort, so the maintainer knows whether the slice supports a conclusion. Where Partner Center returns only marginals and the true intersection is unknowable (D50), say that rather than showing a number that is not the intersecti...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-35</span>
+        <span class="title">Longer periods where the API actually has them</span></div>
+        <p class="summary">Status: Done The window picker caps near 90 days, but the captured dataset holds acquisitions back over 400. Verify real retention per endpoint, raise the cap to what each supports, and when a chosen range outruns one source, explain per source which metrics cover it and which are truncated — instead of silently shorte...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-36</span>
+        <span class="title">Release and listing-change markers on charts</span></div>
+        <p class="summary">Status: Done for releases; listing changes are not exposed by Partner Center Vertical overlays for when a build went live and when listing metadata changed, so a spike can be lined up against a cause. Release dates are derivable from per-version first appearance; PDP metadata changes are not known to be exposed — probe...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-37</span>
+        <span class="title">Audit Home for accuracy</span></div>
+        <p class="summary">Status: Done The maintainer doubted Home was correct, and was right. Every figure was reconciled against the raw rows before anything was changed. Four defects, two of them material — and the whole suite was green over all four, because nothing asserted that a rate&#x27;s two halves describe the same stretch of time. Crash-...</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="id">B-38</span>
+        <span class="title">Charts inside each experiment</span></div>
+        <p class="summary">Status: Done Experiments summarised numerically. Each card now also carries the evidence for its own verdict. Two charts, each answering a question the numbers cannot: The tracked metric over time, with the change date marked. The verdict is built from two means, and two means cannot separate a step at the change date ...</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<section class="wide">
+  <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.07em;">
+    Recent work</h2>
+  <table>
+      <tr><td class="sha">ad1b1d5</td><td class="date">2026-08-19</td><td>Note the suite size for the dashboard: suite 1002 green</td></tr>
+      <tr><td class="sha">18ee55f</td><td class="date">2026-08-19</td><td>Package v1.0.0 as an installable, signed MSIX</td></tr>
+      <tr><td class="sha">4a41bf0</td><td class="date">2026-08-19</td><td>Publish B-52 on the milestone dashboard</td></tr>
+      <tr><td class="sha">dd0d3fa</td><td class="date">2026-08-19</td><td>Stop three sentences on the money page contradicting its own headline</td></tr>
+      <tr><td class="sha">f5aaa59</td><td class="date">2026-08-19</td><td>Make the app work for somebody else&#x27;s app and somebody else&#x27;s account</td></tr>
+      <tr><td class="sha">ef27c00</td><td class="date">2026-08-18</td><td>Give the app an icon the taskbar can actually render</td></tr>
+      <tr><td class="sha">18c7959</td><td class="date">2026-08-18</td><td>Ask for a date on the crash groupings, so the over-served day can be removed</td></tr>
+      <tr><td class="sha">92d850e</td><td class="date">2026-08-18</td><td>Pin down the leak&#x27;s mechanism: it over-serves an existing day, never invents one</td></tr>
+      <tr><td class="sha">08e2feb</td><td class="date">2026-08-18</td><td>Make every number defensible: clip to the requested window, stop cropping silently</td></tr>
+      <tr><td class="sha">484afc1</td><td class="date">2026-08-18</td><td>Record the reviewer pass as B-49 and republish the dashboard</td></tr>
+      <tr><td class="sha">aeee346</td><td class="date">2026-08-18</td><td>Measure explanations over the same span as the headline they explain</td></tr>
+      <tr><td class="sha">7f6ae57</td><td class="date">2026-08-18</td><td>Compare equal-length periods, and name the confounder that is on screen</td></tr>
+  </table>
+</section>
+
+<footer>
+  Generated 19 Aug 2026 15:21 UTC from <code>_Docs/BACKLOG.md</code> by
+  <code>tools/build_dashboard.py</code>. The backlog is the source of truth; this page only
+  re-presents it, so it cannot drift into a second opinion.
+</footer>
+</body>
+</html>

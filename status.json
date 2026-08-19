@@ -1,0 +1,250 @@
+{
+  "project": "Microsoft Store Developer",
+  "generatedUtc": "2026-08-19T15:21:39+00:00",
+  "source": "_Docs/BACKLOG.md",
+  "commit": "ad1b1d5",
+  "testsGreenAtLastCommit": "1002",
+  "counts": {
+    "Now": 0,
+    "Next": 1,
+    "Later": 3,
+    "Done": 43
+  },
+  "items": [
+    {
+      "id": "B-53",
+      "title": "v1.0.0 is packaged as an installable, signed MSIX",
+      "status": "Done"
+    },
+    {
+      "id": "B-52",
+      "title": "Every string works for someone else's app",
+      "status": "Done"
+    },
+    {
+      "id": "B-51",
+      "title": "An icon the taskbar can actually render",
+      "status": "Done"
+    },
+    {
+      "id": "B-50",
+      "title": "Audit pass: prove every number, or find out why it cannot be proved",
+      "status": "Done"
+    },
+    {
+      "id": "B-49",
+      "title": "Reviewer pass: read every page as a user and fix what it actually says",
+      "status": "Done"
+    },
+    {
+      "id": "B-47",
+      "title": "Explain why a just-published build is missing, and stop blaming refresh",
+      "status": "Done"
+    },
+    {
+      "id": "B-46",
+      "title": "Refresh every source from Home, with a completion rate and a time estimate",
+      "status": "Done"
+    },
+    {
+      "id": "B-48",
+      "title": "Closing the welcome window killed the whole app",
+      "status": "Done"
+    },
+    {
+      "id": "B-45",
+      "title": "The welcome flow discarded the Store IDs it was not shown",
+      "status": "Done"
+    },
+    {
+      "id": "B-10",
+      "title": "Version-scoped health and adoption",
+      "status": "Done"
+    },
+    {
+      "id": "B-11",
+      "title": "Global persistent filter layer",
+      "status": "Done"
+    },
+    {
+      "id": "B-12",
+      "title": "Local settings store",
+      "status": "Done"
+    },
+    {
+      "id": "B-13",
+      "title": "Defect version lifecycle",
+      "status": "Done"
+    },
+    {
+      "id": "B-14",
+      "title": "Per-version review attribution",
+      "status": "Done"
+    },
+    {
+      "id": "B-15",
+      "title": "Experiments area",
+      "status": "Done"
+    },
+    {
+      "id": "B-16",
+      "title": "Area re-layout",
+      "status": "Done"
+    },
+    {
+      "id": "B-17",
+      "title": "Hide and restore any chart",
+      "status": "Done"
+    },
+    {
+      "id": "B-18",
+      "title": "Data coverage in local time, honestly",
+      "status": "Done"
+    },
+    {
+      "id": "B-19",
+      "title": "Estimated weekly and monthly actives",
+      "status": "Done"
+    },
+    {
+      "id": "B-01",
+      "title": "Choose which apps to show, during first run",
+      "status": "Done"
+    },
+    {
+      "id": "B-02",
+      "title": "App name as a top-level filter",
+      "status": "Done"
+    },
+    {
+      "id": "B-20",
+      "title": "Release watch right-edge overflow",
+      "status": "Done"
+    },
+    {
+      "id": "B-21",
+      "title": "Dashboard republication",
+      "status": "Done"
+    },
+    {
+      "id": "B-22",
+      "title": "Accessible names on icon-only controls",
+      "status": "Done"
+    },
+    {
+      "id": "B-23",
+      "title": "Release verdict without a release date",
+      "status": "Done"
+    },
+    {
+      "id": "B-24",
+      "title": "Noise gate on release comparisons",
+      "status": "Done"
+    },
+    {
+      "id": "B-25",
+      "title": "App version as an inclusive range in the global filter",
+      "status": "Done"
+    },
+    {
+      "id": "B-26",
+      "title": "Monetization area",
+      "status": "Done"
+    },
+    {
+      "id": "B-27",
+      "title": "Withhold the day that is still being counted",
+      "status": "Done"
+    },
+    {
+      "id": "B-28",
+      "title": "Explain each chart, its axes, and the terms it uses",
+      "status": "Done"
+    },
+    {
+      "id": "B-29",
+      "title": "Say when fresher data will exist, per source",
+      "status": "Done"
+    },
+    {
+      "id": "B-33",
+      "title": "Full market names, sorted",
+      "status": "Done"
+    },
+    {
+      "id": "B-39",
+      "title": "Merge duplicate add-on rows",
+      "status": "Done"
+    },
+    {
+      "id": "B-44",
+      "title": "Disconnect left a live dashboard open, and closing it reinstated the account",
+      "status": "Done"
+    },
+    {
+      "id": "B-43",
+      "title": "The app declared an all-clear while it was still fetching",
+      "status": "Done"
+    },
+    {
+      "id": "B-42",
+      "title": "The app froze on every real network call (UI thread affinity)",
+      "status": "Done"
+    },
+    {
+      "id": "B-41",
+      "title": "Connect your own Partner Center account (welcome flow)",
+      "status": "Done"
+    },
+    {
+      "id": "B-40",
+      "title": "Make the live data source testable",
+      "status": "Done"
+    },
+    {
+      "id": "B-34",
+      "title": "Cohort size the moment a filter is applied",
+      "status": "Done"
+    },
+    {
+      "id": "B-35",
+      "title": "Longer periods where the API actually has them",
+      "status": "Done"
+    },
+    {
+      "id": "B-36",
+      "title": "Release and listing-change markers on charts",
+      "status": "Done"
+    },
+    {
+      "id": "B-37",
+      "title": "Audit Home for accuracy",
+      "status": "Done"
+    },
+    {
+      "id": "B-38",
+      "title": "Charts inside each experiment",
+      "status": "Done"
+    },
+    {
+      "id": "B-54",
+      "title": "Source-generated JSON so the release can be trimmed again",
+      "status": "Next"
+    },
+    {
+      "id": "B-55",
+      "title": "Installing the release should not need a trusted-certificate ritual",
+      "status": "Later"
+    },
+    {
+      "id": "B-30",
+      "title": "Local history accumulation (scoped: daily aggregates only)",
+      "status": "Later"
+    },
+    {
+      "id": "B-32",
+      "title": "V2: iOS client",
+      "status": "Later"
+    }
+  ]
+}
