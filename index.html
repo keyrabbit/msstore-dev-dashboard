@@ -23,7 +23,7 @@
     letter-spacing:.06em; }
   .bar { height:7px; background:var(--panel); border-radius:4px; overflow:hidden;
     margin-top:20px; border:1px solid var(--line); }
-  .bar i { display:block; height:100%; background:var(--done); width:91%; }
+  .bar i { display:block; height:100%; background:var(--done); width:92%; }
   main { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
     gap:18px; padding:28px 32px; }
   .col { background:var(--panel); border:1px solid var(--line); border-radius:10px;
@@ -58,7 +58,7 @@
   <p class="sub">A strictly read-only daily operating console for Microsoft Store publishers.
      V1 Windows (WinUI 3) &middot; V2 iOS planned.</p>
   <div class="stats">
-    <div class="stat"><div class="n">43/47</div><div class="l">Items done</div></div>
+    <div class="stat"><div class="n">44/48</div><div class="l">Items done</div></div>
     <div class="stat"><div class="n">1002</div><div class="l">Tests green at last commit</div></div>
     <div class="stat"><div class="n">Read-only</div><div class="l">Partner Center</div></div>
     <div class="stat"><div class="n">Offline</div><div class="l">Dataset for dev</div></div>
@@ -107,9 +107,14 @@
     </ul>
   </section>
   <section class="col done">
-    <h2>Done <span class="count">43</span></h2>
+    <h2>Done <span class="count">44</span></h2>
     <p class="blurb">Shipped and verified on screen.</p>
     <ul>
+      <li class="item">
+        <div class="item-head"><span class="id">B-56</span>
+        <span class="title">The sample dataset ships, so demo mode works on a machine that has never seen the repo</span></div>
+        <p class="summary">Status: Done Reported from a real install: &quot;i installed the app on another device. clicked demo mode. got error.&quot; The error read &quot;No offline datasets were found. Run &#x27;dotnet run --project tools/StoreDev.DatasetGen&#x27; to create them&quot; — a developer command shown to somebody who had just installed an .msix. Every screen was...</p>
+      </li>
       <li class="item">
         <div class="item-head"><span class="id">B-53</span>
         <span class="title">v1.0.0 is packaged as an installable, signed MSIX</span></div>
@@ -333,6 +338,7 @@
   <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.07em;">
     Recent work</h2>
   <table>
+      <tr><td class="sha">753c8b9</td><td class="date">2026-08-19</td><td>Serve the dashboard from a public repo instead of a private one</td></tr>
       <tr><td class="sha">ad1b1d5</td><td class="date">2026-08-19</td><td>Note the suite size for the dashboard: suite 1002 green</td></tr>
       <tr><td class="sha">18ee55f</td><td class="date">2026-08-19</td><td>Package v1.0.0 as an installable, signed MSIX</td></tr>
       <tr><td class="sha">4a41bf0</td><td class="date">2026-08-19</td><td>Publish B-52 on the milestone dashboard</td></tr>
@@ -344,12 +350,11 @@
       <tr><td class="sha">08e2feb</td><td class="date">2026-08-18</td><td>Make every number defensible: clip to the requested window, stop cropping silently</td></tr>
       <tr><td class="sha">484afc1</td><td class="date">2026-08-18</td><td>Record the reviewer pass as B-49 and republish the dashboard</td></tr>
       <tr><td class="sha">aeee346</td><td class="date">2026-08-18</td><td>Measure explanations over the same span as the headline they explain</td></tr>
-      <tr><td class="sha">7f6ae57</td><td class="date">2026-08-18</td><td>Compare equal-length periods, and name the confounder that is on screen</td></tr>
   </table>
 </section>
 
 <footer>
-  Generated 19 Aug 2026 15:24 UTC from <code>_Docs/BACKLOG.md</code> by
+  Generated 20 Aug 2026 04:42 UTC from <code>_Docs/BACKLOG.md</code> by
   <code>tools/build_dashboard.py</code>. The backlog is the source of truth; this page only
   re-presents it, so it cannot drift into a second opinion.
 </footer>

@@ -1,16 +1,21 @@
 {
   "project": "Microsoft Store Developer",
-  "generatedUtc": "2026-08-19T15:24:27+00:00",
+  "generatedUtc": "2026-08-20T04:42:31+00:00",
   "source": "_Docs/BACKLOG.md",
-  "commit": "ad1b1d5",
+  "commit": "753c8b9",
   "testsGreenAtLastCommit": "1002",
   "counts": {
     "Now": 0,
     "Next": 1,
     "Later": 3,
-    "Done": 43
+    "Done": 44
   },
   "items": [
+    {
+      "id": "B-56",
+      "title": "The sample dataset ships, so demo mode works on a machine that has never seen the repo",
+      "status": "Done"
+    },
     {
       "id": "B-53",
       "title": "v1.0.0 is packaged as an installable, signed MSIX",
