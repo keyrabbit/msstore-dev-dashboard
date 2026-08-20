@@ -58,7 +58,7 @@
   <p class="sub">A strictly read-only daily operating console for Microsoft Store publishers.
      V1 Windows (WinUI 3) &middot; V2 iOS planned.</p>
   <div class="stats">
-    <div class="stat"><div class="n">45/49</div><div class="l">Items done</div></div>
+    <div class="stat"><div class="n">46/50</div><div class="l">Items done</div></div>
     <div class="stat"><div class="n">1007</div><div class="l">Tests green at last commit</div></div>
     <div class="stat"><div class="n">Read-only</div><div class="l">Partner Center</div></div>
     <div class="stat"><div class="n">Offline</div><div class="l">Dataset for dev</div></div>
@@ -107,9 +107,14 @@
     </ul>
   </section>
   <section class="col done">
-    <h2>Done <span class="count">45</span></h2>
+    <h2>Done <span class="count">46</span></h2>
     <p class="blurb">Shipped and verified on screen.</p>
     <ul>
+      <li class="item">
+        <div class="item-head"><span class="id">B-58</span>
+        <span class="title">One site for all the Microsoft feedback, routed by product team</span></div>
+        <p class="summary">Status: Done Follow-up to B-57: &quot;I would like to see one comprehensive website with all the feedback from all the projects. organized by product team at microsoft first, and by area of the product next… save it to a folder ExportedFeedback… Keep only feedback that can help engineering teams at Microsoft improve their p...</p>
+      </li>
       <li class="item">
         <div class="item-head"><span class="id">B-57</span>
         <span class="title">Two feedback reports for the Microsoft teams behind this stack</span></div>
@@ -343,6 +348,8 @@
   <h2 style="margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.07em;">
     Recent work</h2>
   <table>
+      <tr><td class="sha">b798d68</td><td class="date">2026-08-20</td><td>Publish all Microsoft platform feedback as one site routed by product team</td></tr>
+      <tr><td class="sha">c9c1373</td><td class="date">2026-08-19</td><td>Dashboard: regenerate against the commit that added B-57 (suite 1007 green)</td></tr>
       <tr><td class="sha">97edb80</td><td class="date">2026-08-19</td><td>Two feedback reports for the Microsoft teams behind this stack (suite 1007 green)</td></tr>
       <tr><td class="sha">18191a8</td><td class="date">2026-08-19</td><td>Ship the sample datasets so demo mode works on an installed copy: suite 1007 green</td></tr>
       <tr><td class="sha">753c8b9</td><td class="date">2026-08-19</td><td>Serve the dashboard from a public repo instead of a private one</td></tr>
@@ -353,13 +360,11 @@
       <tr><td class="sha">f5aaa59</td><td class="date">2026-08-19</td><td>Make the app work for somebody else&#x27;s app and somebody else&#x27;s account</td></tr>
       <tr><td class="sha">ef27c00</td><td class="date">2026-08-18</td><td>Give the app an icon the taskbar can actually render</td></tr>
       <tr><td class="sha">18c7959</td><td class="date">2026-08-18</td><td>Ask for a date on the crash groupings, so the over-served day can be removed</td></tr>
-      <tr><td class="sha">92d850e</td><td class="date">2026-08-18</td><td>Pin down the leak&#x27;s mechanism: it over-serves an existing day, never invents one</td></tr>
-      <tr><td class="sha">08e2feb</td><td class="date">2026-08-18</td><td>Make every number defensible: clip to the requested window, stop cropping silently</td></tr>
   </table>
 </section>
 
 <footer>
-  Generated 20 Aug 2026 06:40 UTC from <code>_Docs/BACKLOG.md</code> by
+  Generated 20 Aug 2026 16:35 UTC from <code>_Docs/BACKLOG.md</code> by
   <code>tools/build_dashboard.py</code>. The backlog is the source of truth; this page only
   re-presents it, so it cannot drift into a second opinion.
 </footer>

@@ -1,16 +1,21 @@
 {
   "project": "Microsoft Store Developer",
-  "generatedUtc": "2026-08-20T06:40:32+00:00",
+  "generatedUtc": "2026-08-20T16:35:42+00:00",
   "source": "_Docs/BACKLOG.md",
-  "commit": "97edb80",
+  "commit": "b798d68",
   "testsGreenAtLastCommit": "1007",
   "counts": {
     "Now": 0,
     "Next": 1,
     "Later": 3,
-    "Done": 45
+    "Done": 46
   },
   "items": [
+    {
+      "id": "B-58",
+      "title": "One site for all the Microsoft feedback, routed by product team",
+      "status": "Done"
+    },
     {
       "id": "B-57",
       "title": "Two feedback reports for the Microsoft teams behind this stack",
